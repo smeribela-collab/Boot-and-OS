@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caveman Computing Academy</title>
+    <style>
+        /* Maroon and White Theme */
+        body {
+            background-color: #800000; /* School Maroon */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* The Stone Computer Design */
+        #stone-computer {
+            background-color: #707070; /* Gray Stone */
+            border: 15px solid #4a4a4a; /* Darker stone border */
+            border-radius: 20px 25px 15px 30px; /* Uneven, organic stone look */
+            box-shadow: inset 0 0 30px #333, 10px 10px 20px rgba(0,0,0,0.6);
+            padding: 30px;
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+        }
+
+        /* The Screen inside the Stone Computer */
+        #screen {
+            background-color: #f4f4f4; /* White/Light Gray screen */
+            color: #222222;
+            padding: 30px;
+            border-radius: 10px;
+            min-height: 300px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        /* Rock Buttons */
+        .rock-btn {
+            background-color: #5a5a5a;
+            color: white;
+            border: 3px solid #2a2a2a;
+            border-radius: 15px 40px 20px 35px; /* Irregular rock shape */
+            padding: 12px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 4px 4px 5px rgba(0,0,0,0.4);
+            transition: all 0.1s ease;
+        }
+
+        .rock-btn:active {
+            box-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+            transform: translateY(3px);
+        }
+
+        .rock-btn:hover {
+            background-color: #6a6a6a;
+        }
+
+        /* Answer Options */
+        .answer-option {
+            display: block;
+            background-color: #e0e0e0;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            text-align: left;
+        }
+
+        .answer-option:hover {
+            background-color: #d0d0d0;
+            border: 2px solid #800000;
+        }
+
+        /* Utility Classes for Hiding/Showing elements */
+        .hidden { display: none; }
+        
+        input[type="text"] {
+            padding: 10px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            border: 2px solid #800000;
+            width: 80%;
+            margin-bottom: 20px;
+        }
+        
+        h1, h2 { color: #800000; }
+    </style>
+</head>
+<body>
+
+    <div id="stone-computer">
+        <h2 style="color: white; margin-top: 0;">Caveman Computing Academy</h2>
+        
+        <div id="screen">
+            <div id="intro-view">
+                <h1>Welcome, Student</h1>
+                <p>To pass this trial, you must master the ancient wisdom of the Computer Boot Process and Operating Systems. Enter your name to begin carving your legacy.</p>
+                <input type="text" id="student-name" placeholder="First and Last Name">
+                <br>
+                <button class="rock-btn" onclick="startModule()">Start Journey</button>
+            </div>
+
+            <div id="reading-view" class="hidden">
+                <h2 id="module-title"></h2>
+                <div id="module-text" style="text-align: left;"></div>
+                <button class="rock-btn" onclick="showQuiz()">I Have Read & Understood</button>
+            </div>
+
+            <div id="quiz-view" class="hidden">
+                <h2 id="question-text"></h2>
+                <div id="options-container"></div>
+            </div>
+
+            <div id="success-view" class="hidden">
+                <h1>Trial Complete!</h1>
+                <p>You have mastered the architecture of the modern machine.</p>
+                <p>Present the following secret code to your instructor to prove your worth:</p>
+                <h2 id="secret-code" style="background: #800000; color: white; padding: 15px; border-radius: 5px;"></h2>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // The Learning Modules and Rigorous Questions
+        const modules = [
+            {
+                title: "Module 1: The First Spark (POST & Firmware)",
+                text: "<p>The computer booting process begins the moment power is supplied to the motherboard. The first critical step is the Power-On Self Test (POST), executed by the system's firmware (traditionally BIOS, now modernly UEFI). POST verifies that essential hardware components, such as the CPU, RAM, and video card, are present and functioning properly at a physical level.</p><p>If a fatal hardware error is detected during POST, the system will halt and typically issue a series of diagnostic beep codes or display an error on the motherboard. Once POST completes successfully, the firmware initializes these hardware devices and prepares to hand off control to the next phase of the boot sequence.</p>",
+                question: "What is the primary purpose of the Power-On Self Test (POST) during the initial booting process?",
+                options: [
+                    "To load the operating system's graphical user interface into memory.",
+                    "To verify that essential hardware components are physically present and functioning properly.",
+                    "To execute the Master Boot Record and partition the hard drive.",
+                    "To allocate CPU time to background user applications."
+                ],
+                correctAnswer: 1
+            },
+            {
+                title: "Module 2: Passing the Torch (The Bootloader)",
+                text: "<p>Following a successful POST, the UEFI or BIOS must locate the operating system. It does this by checking bootable media (like an NVMe SSD or hard drive) for a specific program called the bootloader. In modern systems utilizing UEFI, this bootloader is securely located within the EFI System Partition; in older legacy systems, it was found in the Master Boot Record (MBR).</p><p>The bootloader is a highly specialized, lightweight program whose sole responsibility is to locate the Operating System's core logic component—the kernel—and load it into the computer's volatile memory (RAM). Once the kernel is fully loaded into memory, the bootloader terminates, handing absolute control of the computer over to the Operating System.</p>",
+                question: "What is the exact function of the bootloader in the computing sequence?",
+                options: [
+                    "To locate the OS kernel on the storage drive and load it into RAM.",
+                    "To permanently cool the CPU during intensive hardware tasks.",
+                    "To manage local network connections and Wi-Fi drivers.",
+                    "To test the system memory for physical hardware defects."
+                ],
+                correctAnswer: 0
+            },
+            {
+                title: "Module 3: The Brain of the OS (The Kernel)",
+                text: "<p>An Operating System (OS) serves as the crucial bridge between user applications and the physical hardware. Its core architectural component is known as the kernel. The kernel operates with the highest level of system privileges and manages system resources strictly to prevent software conflicts.</p><p>The kernel's responsibilities include CPU scheduling (determining exactly which application gets processing time and for how long), memory management (allocating specific blocks of RAM to active processes and preventing them from overwriting one another's data), and handling input/output operations through specialized software called device drivers. Without an OS kernel, every individual software application would need to be custom-written to understand and control the specific hardware components of every computer it ran on.</p>",
+                question: "Which of the following best describes the role of the OS kernel regarding memory management?",
+                options: [
+                    "Permanently backing up user files to a solid-state drive.",
+                    "Connecting the computer securely to a wide area network (WAN).",
+                    "Increasing the physical clock speed of the motherboard.",
+                    "Allocating RAM to active processes and preventing applications from overwriting each other's data."
+                ],
+                correctAnswer: 3
+            },
+            {
+                title: "Module 4: Categories of Operating Systems",
+                text: "<p>Operating systems are not one-size-fits-all; they are heavily categorized by their intended use case and functional architecture. Workstation operating systems (like Windows 11 or macOS) are designed for individual users and heavily prioritize a responsive Graphical User Interface (GUI) and multimedia support.</p><p>Conversely, Server operating systems (like Windows Server or headless Linux distributions such as Ubuntu Server) are optimized entirely differently. They prioritize network services, robust security, and managing thousands of concurrent user connections, often discarding the GUI entirely to save resources. Furthermore, Mobile and Embedded operating systems (found in smartphones or systems inside IoT devices and medical equipment) are highly specialized for specific, limited hardware architectures, prioritizing strict power-saving measures or real-time processing constraints.</p>",
+                question: "How does a Server OS primarily differ from a standard Workstation OS?",
+                options: [
+                    "Server OS's are optimized for network services and concurrent connections rather than prioritizing a GUI.",
+                    "Server OS's always require significantly less RAM to function properly.",
+                    "Server OS's rely exclusively on battery-powered devices.",
+                    "Server OS's are designed without a kernel to speed up data transfers."
+                ],
+                correctAnswer: 0
+            }
+        ];
+
+        let currentModuleIndex = 0;
+        let studentName = "";
+
+        function startModule() {
+            const nameInput = document.getElementById("student-name").value.trim();
+            if (nameInput === "") {
+                alert("You must carve your name into the stone before proceeding.");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById("intro-view").classList.add("hidden");
+            loadModule();
+        }
+
+        function loadModule() {
+            const currentModule = modules[currentModuleIndex];
+            
+            // Set text content
+            document.getElementById("module-title").innerHTML = currentModule.title;
+            document.getElementById("module-text").innerHTML = currentModule.text;
+            
+            // Set quiz content
+            document.getElementById("question-text").innerHTML = currentModule.question;
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = ""; // Clear old options
+            
+            currentModule.options.forEach((option, index) => {
+                const optDiv = document.createElement("div");
+                optDiv.className = "answer-option";
+                optDiv.innerHTML = option;
+                optDiv.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(optDiv);
+            });
+
+            // Show Reading View
+            document.getElementById("reading-view").classList.remove("hidden");
+            document.getElementById("quiz-view").classList.add("hidden");
+        }
+
+        function showQuiz() {
+            // Hide reading, show quiz
+            document.getElementById("reading-view").classList.add("hidden");
+            document.getElementById("quiz-view").classList.remove("hidden");
+        }
+
+        function checkAnswer(selectedIndex) {
+            const currentModule = modules[currentModuleIndex];
+            
+            if (selectedIndex === currentModule.correctAnswer) {
+                // Correct!
+                currentModuleIndex++;
+                if (currentModuleIndex < modules.length) {
+                    loadModule();
+                } else {
+                    generateSecretCode();
+                }
+            } else {
+                // Incorrect - Force re-read
+                alert("Incorrect. The wisdom eludes you. You must re-read the ancient texts before attempting the question again.");
+                document.getElementById("quiz-view").classList.add("hidden");
+                document.getElementById("reading-view").classList.remove("hidden");
+            }
+        }
+
+        function generateSecretCode() {
+            document.getElementById("quiz-view").classList.add("hidden");
+            document.getElementById("success-view").classList.remove("hidden");
+
+            // Extract initials
+            const initials = studentName.split(' ').map(n => n[0]).join('').toUpperCase();
+            
+            // Get current time (e.g., 1430 for 2:30 PM)
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            // Combine Initials + Caveman Mascot + Time
+            const finalCode = `${initials}-CAVEMAN-${hours}${minutes}`;
+            
+            document.getElementById("secret-code").innerText = finalCode;
+        }
+    </script>
+</body>
+</html>
